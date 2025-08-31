@@ -1,0 +1,35 @@
+%YAML:1.0
+NvMOT:
+  processMode: 1
+  gpuId: 0
+  useBufferedOutput: 1
+  maxTargetsPerStream: 30
+  trackerAlgo: 3
+  assignmentAlgo: 1
+  dataAssocType: 1
+  terminationAge: 30
+  minDetectorConfidence: 0.4
+  minTrackerConfidence: 0.2
+  
+  featureParams:
+    maxFeatureBufSize: 20
+    featureVecSize: 256
+    featureHistoryLength: 10
+    
+  NvDCF:
+    filterLr: 0.075
+    filterChannelWeights: 0.75
+    gaussianSigma: 0.75
+    featureImgSizeLevel: 3
+    SearchRegionPaddingScale: 1
+    templateImgSizeLevel: 1
+    
+  ReID:
+    reidType: 2
+    batchSize: 4
+    workspaceSize: 1000
+    reidFeatureSize: 256
+    reidHistorySize: 100
+    inferDims: [3, 256, 128]
+    networkMode: 2
+    inputOrder: 2

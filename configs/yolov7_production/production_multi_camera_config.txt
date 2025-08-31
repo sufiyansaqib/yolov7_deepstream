@@ -1,0 +1,89 @@
+[application]
+enable-perf-measurement=1
+perf-measurement-interval-sec=5
+
+# Source 0 - First video stream
+[source0]
+enable=1
+type=3
+uri=file:///home/sufiyan-saqib/projects/yolov7_deepstream/videos/mb1_1.mp4
+num-sources=1
+gpu-id=0
+nvbuf-memory-type=0
+
+# Source 1 - Second video stream  
+[source1]
+enable=1
+type=3
+uri=file:///home/sufiyan-saqib/projects/yolov7_deepstream/videos/mb2_2.mp4
+num-sources=1
+gpu-id=0
+nvbuf-memory-type=0
+
+# Optimized Stream Multiplexer for efficiency
+[streammux]
+gpu-id=0
+live-source=0
+batch-size=2
+batched-push-timeout=4000000
+width=416
+height=416
+enable-padding=0
+nvbuf-memory-type=0
+compute-hw=0
+buffer-pool-size=4
+
+# Primary inference with existing engine
+[primary-gie]
+enable=1
+gpu-id=0
+gie-unique-id=1
+nvbuf-memory-type=0
+config-file=config_infer_primary_yoloV7_production.txt
+
+# Optimized tracker for minimal overhead
+[tracker]
+enable=1
+tracker-width=208
+tracker-height=208
+gpu-id=0
+ll-lib-file=/opt/nvidia/deepstream/deepstream-7.1/lib/libnvds_nvmultiobjecttracker.so
+ll-config-file=../../trackers/config_tracker_NvDCF_perf.yml
+display-tracking-id=1
+
+# Minimal OSD (disable for production)
+[osd]
+enable=1
+gpu-id=0
+border-width=2
+text-size=10
+text-color=1;1;1;1;
+text-bg-color=0.3;0.3;0.3;1
+font=Arial
+show-clock=0
+nvbuf-memory-type=0
+display-text=1
+display-bbox=1
+display-mask=0
+
+# Display sink
+[sink0]
+enable=1
+type=2
+sync=0
+source-id=0
+gpu-id=0
+nvbuf-memory-type=0
+
+# Tiled display for multi-camera view
+[tiled-display]
+enable=1
+rows=1
+columns=2
+width=832
+height=416
+gpu-id=0
+nvbuf-memory-type=0
+
+[tests]
+file-loop=0

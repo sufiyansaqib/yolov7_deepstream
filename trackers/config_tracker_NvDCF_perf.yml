@@ -1,0 +1,39 @@
+%YAML:1.0
+################################################################################
+# SPDX-FileCopyrightText: Copyright (c) 2021-2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+#
+# NVIDIA CORPORATION, its affiliates and licensors retain all intellectual
+# property and proprietary rights in and to this material, related
+# documentation and any modifications thereto. Any use, reproduction,
+# disclosure or distribution of this material and related documentation
+# without an express license agreement from NVIDIA CORPORATION or
+# its affiliates is strictly prohibited.
+################################################################################
+
+BaseConfig:
+  minDetectorConfidence: 0.1    # Lower threshold for better performance
+  
+TrackerConfig:
+  useUniqueID: 0     # Disable for performance
+  maxTargetsPerStream: 30   # Reduced from default 99
+  
+FilterConfig:
+  maxShadowTrackingAge: 30        # Reduced tracking age
+  probationAge: 3                 # Quick probation
+  maxZombieAge: 2                 # Quick zombie cleanup
+  earlyTerminationAge: 1
+
+DCFConfig:
+  filterLr: 0.075
+  filterChannelWeighting: 0.75
+  gaussianSigma: 0.75
+
+FeatureConfig:
+  featureImgSizeLevel: 1          # Smaller feature size for performance
+  useColorNames: 1               # Color features enabled
+  useHog: 0                      # Disable HOG for performance
+  useHighPrecisionFeature: 0     # Disable high precision for speed
+
+trajectory:
+  enableBboxUnClipping: 0
